@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Valarie ❤️ Leslie – Forever</title>
+
+<style>
+body {
+  font-family: Arial, sans-serif;
+  background: linear-gradient(135deg, #ff9a9e, #fad0c4);
+  min-height: 100vh;
+  margin: 0;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  overflow: hidden;
+}
+
+.card {
+  background: white;
+  padding: 25px;
+  border-radius: 20px;
+  width: 90%;
+  max-width: 360px;
+  text-align: center;
+  box-shadow: 0 10px 25px rgba(0,0,0,0.25);
+  z-index: 2;
+}
+
+h1 { color: #e63946; }
+
+select, button {
+  width: 100%;
+  padding: 12px;
+  margin-top: 10px;
+  border-radius: 25px;
+  border: none;
+  font-size: 16px;
+}
+
+button {
+  background: #e63946;
+  color: white;
+  cursor: pointer;
+}
+
+#noBtn {
+  background: #999;
+  position: relative;
+}
+
+.hidden { display: none; }
+
+/* Hearts */
+.heart {
+  position: absolute;
+  bottom: -20px;
+  animation: floatUp 6s linear infinite;
+}
+@keyframes floatUp {
+  to { transform: translateY(-100vh); opacity: 0; }
+}
+
+/* Fireworks */
+.firework {
+  position: absolute;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  animation: explode 1s ease-out forwards;
+}
+@keyframes explode {
+  to { transform: scale(20); opacity: 0; }
+}
+
+/* Screenshot banner */
+#screenshot {
+  background: #ffe6ea;
+  border-radius: 15px;
+  padding: 15px;
+  margin-top: 10px;
+}
+</style>
+</head>
+
+<body>
+
+<!-- Romantic Music -->
+<audio autoplay loop>
+  <source src="https://www.bensound.com/bensound-music/bensound-love.mp3">
+</audio>
+
+<div class="card">
+
+<!-- QUIZ -->
+<div id="quiz">
+  <h1>💖 Valarie’s Valentine Quiz 💖</h1>
+  <p>From Leslie 😌</p>
+
+  <p>1. Who loves you the most?</p>
+  <select id="q1">
+    <option value="">Choose</option>
+    <option value="wrong">Someone else</option>
+    <option value="right">Leslie 💘</option>
+  </select>
+
+  <p>2. What do we deserve?</p>
+  <select id="q2">
+    <option value="">Choose</option>
+    <option value="wrong">Stress</option>
+    <option value="right">Forever ❤️</option>
+  </select>
+
+  <p>3. Are we a perfect match?</p>
+  <select id="q3">
+    <option value="">Choose</option>
+    <option value="right">Yes 💯</option>
+    <option value="wrong">Nope</option>
+  </select>
+
+  <button onclick="checkQuiz()">Submit</button>
+</div>
+
+<!-- VALENTINE -->
+<div id="valentine" class="hidden">
+  <h1>Valarie ❤️ Leslie</h1>
+  <p id="countdown"></p>
+  <p>Will you be my Valentine?</p>
+  <button onclick="yes()">YES 😍</button>
+  <button id="noBtn" onmouseover="moveNo()">NO 🙃</button>
+</div>
+
+<!-- FINAL -->
+<div id="response" class="hidden">
+  <h1>🎆 SHE SAID YES! 🎆</h1>
+
+  <div id="screenshot">
+    <h2>Valarie ❤️ Leslie</h2>
+    <p>Forever starts today 💖</p>
+    <p>📸 Screenshot this moment</p>
+  </div>
+
+  <button onclick="playVoice()">🎤 Play Voice Message</button>
+</div>
+
+</div>
+
+<!-- Voice Message -->
+<audio id="voice">
+  <!-- Replace this with YOUR recorded voice file -->
+  <source src="voice-message.mp3">
+</audio>
+
+<script>
+function checkQuiz() {
+  if (q1.value==="right" && q2.value==="right" && q3.value==="right") {
+    quiz.classList.add("hidden");
+    valentine.classList.remove("hidden");
+  } else {
+    alert("Try again Valarie 😅");
+  }
+}
+
+function yes() {
+  valentine.classList.add("hidden");
+  response.classList.remove("hidden");
+  launchFireworks();
+}
+
+function moveNo() {
+  noBtn.style.transform =
+    `translate(${Math.random()*200-100}px,${Math.random()*200-100}px)`;
+}
+
+// Hearts
+setInterval(() => {
+  const h=document.createElement("div");
+  h.className="heart";
+  h.innerHTML="💖";
+  h.style.left=Math.random()*100+"vw";
+  document.body.appendChild(h);
+  setTimeout(()=>h.remove(),6000);
+},400);
+
+// Fireworks
+function launchFireworks() {
+  for(let i=0;i<25;i++){
+    const f=document.createElement("div");
+    f.className="firework";
+    f.style.left=Math.random()*100+"vw";
+    f.style.top=Math.random()*100+"vh";
+    f.style.background=`hsl(${Math.random()*360},100%,60%)`;
+    document.body.appendChild(f);
+    setTimeout(()=>f.remove(),1000);
+  }
+}
+
+// Countdown
+function updateCountdown() {
+  const vDay = new Date("February 14, 2026 00:00:00").getTime();
+  const now = new Date().getTime();
+  const d = vDay - now;
+
+  const days = Math.floor(d / (1000*60*60*24));
+  const hours = Math.floor((d / (1000*60*60)) % 24);
+  const mins = Math.floor((d / (1000*60)) % 60);
+
+  countdown.innerHTML =
+    `⏳ ${days} days ${hours} hrs ${mins} mins to Valentine’s Day`;
+}
+setInterval(updateCountdown,1000);
+
+// Voice
+function playVoice(){
+  document.getElementById("voice").play();
+}
+</script>
+
+</body>
+</html>
+
